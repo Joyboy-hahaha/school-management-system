@@ -1,0 +1,186 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Account Settings | Student Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="settings-header">
+        <div>
+            <span class="settings-eyebrow">ACCOUNT MANAGEMENT</span>
+            <h1>Account Settings</h1>
+            <p>Manage your password and account security.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="settings-back">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% for message in messages %}
+        <div class="settings-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <div class="settings-layout">
+
+        <!-- SETTINGS NAVIGATION -->
+
+        <div class="settings-sidebar">
+
+            <div class="settings-user">
+                <div class="settings-avatar">
+                    {% if request.user.profile.profile_picture %}
+                        <img src="{{ request.user.profile.profile_picture.url }}"
+                             alt="Profile Picture">
+                    {% else %}
+                        {{ request.user.first_name|first|upper }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    <h3>{{ request.user.first_name }} {{ request.user.last_name }}</h3>
+                    <p>Administrator</p>
+                </div>
+            </div>
+
+            <div class="settings-nav">
+
+                <a href="{% url 'my_profile' %}" class="settings-nav-link">
+                    <span>♙</span>
+                    My Profile
+                </a>
+
+                <a href="{% url 'account_settings' %}"
+                   class="settings-nav-link active">
+                    <span>⚙</span>
+                    Password & Security
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN SETTINGS -->
+
+        <div class="settings-main">
+
+            <div class="settings-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">♧</div>
+
+                    <div>
+                        <h2>Change Password</h2>
+                        <p>Update your password to keep your account secure.</p>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="settings-form">
+
+                        <div class="settings-field">
+                            <label for="{{ password_form.old_password.id_for_label }}">
+                                Current Password
+                            </label>
+
+                            {{ password_form.old_password }}
+                            {{ password_form.old_password.errors }}
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="{{ password_form.new_password1.id_for_label }}">
+                                New Password
+                            </label>
+
+                            {{ password_form.new_password1 }}
+                            {{ password_form.new_password1.errors }}
+                        </div>
+
+                        <div class="settings-field">
+                            <label for="{{ password_form.new_password2.id_for_label }}">
+                                Confirm New Password
+                            </label>
+
+                            {{ password_form.new_password2 }}
+                            {{ password_form.new_password2.errors }}
+                        </div>
+
+                    </div>
+
+                    {{ password_form.non_field_errors }}
+
+                    <div class="password-requirements">
+                        <h4>Password requirements</h4>
+
+                        <ul>
+                            <li>Minimum 8 and maximum 16 characters</li>
+                            <li>At least one letter</li>
+                            <li>At least one number</li>
+                            <li>At least one special symbol</li>
+                        </ul>
+                    </div>
+
+                    <div class="settings-form-footer">
+                        <button type="submit" class="change-password-btn">
+                            Update Password
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <div class="settings-card account-details-card">
+
+                <div class="settings-card-heading">
+                    <div class="settings-heading-icon">ⓘ</div>
+
+                    <div>
+                        <h2>Account Information</h2>
+                        <p>Basic information about your account.</p>
+                    </div>
+                </div>
+
+                <div class="account-details">
+
+                    <div class="account-detail-row">
+                        <span>Username</span>
+                        <strong>{{ request.user.username }}</strong>
+                    </div>
+
+                    <div class="account-detail-row">
+                        <span>Email Address</span>
+                        <strong>{{ request.user.email }}</strong>
+                    </div>
+
+                    <div class="account-detail-row">
+                        <span>Account Status</span>
+                        <strong class="account-active">Active</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

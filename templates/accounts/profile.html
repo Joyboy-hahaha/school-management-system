@@ -1,0 +1,167 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | Student Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-header">
+        <div>
+            <span class="profile-eyebrow">ACCOUNT MANAGEMENT</span>
+            <h1>My Profile</h1>
+            <p>Manage your personal information and profile details.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% for message in messages %}
+        <div class="profile-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="profile-layout">
+
+            <!-- LEFT PROFILE CARD -->
+
+            <div class="profile-card">
+
+                <div class="profile-card-heading">
+                    <h2>Profile Photo</h2>
+                    <p>Your account identity</p>
+                </div>
+
+                <div class="profile-photo-section">
+
+                    <div class="profile-photo">
+                        {% if request.user.profile.profile_picture %}
+                            <img
+                                src="{{ request.user.profile.profile_picture.url }}"
+                                alt="Profile Picture"
+                            >
+                        {% else %}
+                            <span>
+                                {{ request.user.first_name|first|upper }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h3>
+                        {{ request.user.first_name }}
+                        {{ request.user.last_name }}
+                    </h3>
+
+                    <p>@{{ request.user.username }}</p>
+
+                    <label for="{{ profile_form.profile_picture.id_for_label }}"
+                           class="photo-upload-btn">
+                        Change Photo
+                    </label>
+
+                    <div class="photo-input">
+                        {{ profile_form.profile_picture }}
+                    </div>
+
+                    {{ profile_form.profile_picture.errors }}
+
+                </div>
+
+                <div class="profile-account-info">
+                    <div>
+                        <span>Username</span>
+                        <strong>{{ request.user.username }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Account type</span>
+                        <strong>Administrator</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT EDIT FORM -->
+
+            <div class="profile-card profile-edit-card">
+
+                <div class="profile-card-heading">
+                    <h2>Personal Information</h2>
+                    <p>Update your personal details below.</p>
+                </div>
+
+                <div class="profile-form-grid">
+
+                    <div class="profile-field">
+                        <label>First Name</label>
+                        {{ user_form.first_name }}
+                        {{ user_form.first_name.errors }}
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Middle Name</label>
+                        {{ profile_form.middle_name }}
+                        {{ profile_form.middle_name.errors }}
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Last Name</label>
+                        {{ user_form.last_name }}
+                        {{ user_form.last_name.errors }}
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Username</label>
+                        <input type="text"
+                               value="{{ request.user.username }}"
+                               disabled>
+                        <small>Username cannot be changed here.</small>
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Email Address</label>
+                        {{ user_form.email }}
+                        {{ user_form.email.errors }}
+                    </div>
+
+                    <div class="profile-field">
+                        <label>Phone Number</label>
+                        {{ profile_form.phone_number }}
+                        {{ profile_form.phone_number.errors }}
+                    </div>
+
+                </div>
+
+                {{ user_form.non_field_errors }}
+                {{ profile_form.non_field_errors }}
+
+                <div class="profile-form-footer">
+                    <p>Make sure your information is correct before saving.</p>
+
+                    <button type="submit" class="save-profile-btn">
+                        Save Changes
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

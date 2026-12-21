@@ -1,0 +1,266 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}School Information | Student Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/school_settings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="school-settings-page">
+
+    <!-- Page Header -->
+    <div class="school-settings-header">
+        <div>
+            <span class="school-eyebrow">SYSTEM CONFIGURATION</span>
+            <h1>School Information</h1>
+            <p>Manage your school's identity and official information.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="school-back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Success Messages -->
+    {% for message in messages %}
+        <div class="school-message">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <!-- School Settings Form -->
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="school-error-message">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="school-settings-layout">
+
+            <!-- School Identity Card -->
+            <div class="school-card school-identity-card">
+
+                <div class="school-card-heading">
+                    <h2>School Identity</h2>
+                    <p>Your school's visual identity.</p>
+                </div>
+
+                <div class="school-logo-area">
+
+                    <div class="school-logo-preview" id="logoPreview">
+
+                        {% if school.logo %}
+                            <img
+                                src="{{ school.logo.url }}"
+                                alt="School Logo"
+                            >
+                        {% else %}
+                            <span id="logoPlaceholder">S</span>
+                        {% endif %}
+
+                    </div>
+
+                    <h3>{{ school.school_name }}</h3>
+                    <p>School Logo</p>
+
+                    <label
+                        for="{{ form.logo.id_for_label }}"
+                        class="school-upload-btn"
+                    >
+                        Upload Logo
+                    </label>
+
+                    <div class="school-file-input">
+                        {{ form.logo }}
+                    </div>
+
+                    {{ form.logo.errors }}
+
+                    <small>
+                        Recommended: Square image, PNG or JPG.
+                    </small>
+
+                </div>
+
+                <div class="school-identity-note">
+                    <span>i</span>
+                    <p>
+                        Your school logo may be displayed on student
+                        records and other school documents.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- General Information Card -->
+            <div class="school-card school-information-card">
+
+                <div class="school-card-heading">
+                    <div>
+                        <h2>General Information</h2>
+                        <p>Enter your school's official details.</p>
+                    </div>
+
+                    <span class="school-status">
+                        ● School Profile
+                    </span>
+                </div>
+
+                <div class="school-form-grid">
+
+                    <!-- School Name -->
+                    <div class="school-field full-width">
+
+                        <label for="{{ form.school_name.id_for_label }}">
+                            School Name <span>*</span>
+                        </label>
+
+                        {{ form.school_name }}
+
+                        {{ form.school_name.errors }}
+
+                    </div>
+
+                    <!-- School Address -->
+                    <div class="school-field full-width">
+
+                        <label for="{{ form.address.id_for_label }}">
+                            School Address <span>*</span>
+                        </label>
+
+                        {{ form.address }}
+
+                        {{ form.address.errors }}
+
+                    </div>
+
+                    <!-- Contact Number -->
+                    <div class="school-field">
+
+                        <label for="{{ form.phone_number.id_for_label }}">
+                            Contact Number <span>*</span>
+                        </label>
+
+                        {{ form.phone_number }}
+
+                        {{ form.phone_number.errors }}
+
+                    </div>
+
+                    <!-- Official Email -->
+                    <div class="school-field">
+
+                        <label for="{{ form.email.id_for_label }}">
+                            Official Email <span>*</span>
+                        </label>
+
+                        {{ form.email }}
+
+                        {{ form.email.errors }}
+
+                    </div>
+
+                    <!-- Academic Year -->
+                    <div class="school-field">
+
+                        <label for="{{ form.academic_year.id_for_label }}">
+                            Academic Year <span>*</span>
+                        </label>
+
+                        {{ form.academic_year }}
+
+                        {{ form.academic_year.errors }}
+
+                    </div>
+
+                </div>
+
+                <!-- Form Footer -->
+                <div class="school-form-footer">
+
+                    <p>
+                        Fields marked with * are required.
+                    </p>
+
+                    <button type="submit" class="school-save-btn">
+                        Save School Information
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- Page Footer -->
+    <div class="school-settings-footer">
+        <span>STUDENT MANAGEMENT SYSTEM</span>
+        <span>School Configuration</span>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script>
+
+    const logoInput = document.getElementById(
+        '{{ form.logo.id_for_label }}'
+    );
+
+    const logoPreview = document.getElementById('logoPreview');
+
+    if (logoInput) {
+
+        logoInput.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (file) {
+
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select a valid image file.');
+                    this.value = '';
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+
+                    logoPreview.innerHTML = '';
+
+                    const image = document.createElement('img');
+
+                    image.src = event.target.result;
+                    image.alt = 'School Logo Preview';
+
+                    logoPreview.appendChild(image);
+
+                };
+
+                reader.readAsDataURL(file);
+
+            }
+
+        });
+
+    }
+
+</script>
+
+{% endblock %}

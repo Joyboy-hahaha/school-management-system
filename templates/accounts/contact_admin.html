@@ -1,0 +1,242 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Admin | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/contact_admin.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="contact-page">
+
+    
+<div class="contact-header">
+
+    <div class="contact-heading-content">
+        <span class="contact-eyebrow">SUPPORT CENTER</span>
+
+        <h1>Contact Admin</h1>
+
+        <p>
+            Have a problem or question?
+            Send a message to the administrator.
+        </p>
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="back-dashboard">
+        <span>←</span>
+        Back to Dashboard
+    </a>
+
+</div>
+
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="contact-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="contact-layout">
+
+        <!-- MESSAGE FORM -->
+
+        <section class="contact-form-card">
+
+            <h2>Send a Message</h2>
+
+            <p class="card-description">
+                Explain your problem clearly so we can help you.
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-field">
+                    <label for="{{ form.subject.id_for_label }}">
+                        Subject
+                    </label>
+
+                    {{ form.subject }}
+
+                    {% for error in form.subject.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-field">
+                    <label for="{{ form.message.id_for_label }}">
+                        Your Message
+                    </label>
+
+                    {{ form.message }}
+
+                    {% for error in form.message.errors %}
+                        <small class="field-error">
+                            {{ error }}
+                        </small>
+                    {% endfor %}
+                </div>
+
+                {% for error in form.non_field_errors %}
+                    <small class="field-error">
+                        {{ error }}
+                    </small>
+                {% endfor %}
+
+                <button type="submit" class="send-button">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- MESSAGE HISTORY -->
+
+        
+<section class="message-history">
+
+    <div class="history-heading">
+        <h2>My Messages</h2>
+
+        <p>
+            View your previous conversations and admin replies.
+        </p>
+
+        {% if page_obj.paginator.count %}
+            <span class="total-messages">
+                {{ page_obj.paginator.count }} messages in total
+            </span>
+        {% endif %}
+    </div>
+
+    {% for item in user_messages %}
+
+        <article class="message-card">
+
+            <div class="message-card-top">
+
+                <h3>{{ item.subject }}</h3>
+
+                {% if item.admin_reply %}
+                    <span class="reply-status replied">
+                        Replied
+                    </span>
+                {% else %}
+                    <span class="reply-status pending">
+                        Awaiting Reply
+                    </span>
+                {% endif %}
+
+            </div>
+
+            <span class="message-date">
+                Sent on {{ item.created_at|date:"d M Y, h:i A" }}
+            </span>
+
+            <div class="user-message">
+
+                <span class="message-label">
+                    Your Message
+                </span>
+
+                <p>{{ item.message|linebreaksbr }}</p>
+
+            </div>
+
+            {% if item.admin_reply %}
+
+                <div class="admin-reply">
+
+                    <div class="reply-heading">
+
+                        <span class="message-label">
+                            Administrator's Reply
+                        </span>
+
+                        {% if item.replied_at %}
+                            <span class="message-date">
+                                {{ item.replied_at|date:"d M Y, h:i A" }}
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <p>
+                        {{ item.admin_reply|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-messages">
+            <h3>No messages yet</h3>
+
+            <p>
+                Messages you send to the administrator
+                will appear here.
+            </p>
+        </div>
+
+    {% endfor %}
+
+
+    <!-- PAGINATION -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <div class="pagination-container">
+
+            <div class="pagination-info">
+                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }} messages
+            </div>
+
+            <div class="pagination-controls">
+
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}"
+                       class="page-button">
+                        &larr; Previous
+                    </a>
+                {% endif %}
+
+                <span class="current-page">
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}"
+                       class="page-button">
+                        Next &rarr;
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

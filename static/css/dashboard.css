@@ -1,0 +1,923 @@
+
+/* =====================================
+   SCHOOL OFFICE - DASHBOARD
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f1e9;
+    color: #263b32;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    background: #263b32;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 19px 20px;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   SCHOOL BRANDING
+===================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 27px;
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+    min-width: 0;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #d7b66d;
+    color: #263b32;
+    border-radius: 8px;
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.default-school-icon {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.brand-name {
+    min-width: 0;
+    flex: 1;
+}
+
+.brand-name h2 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 5px;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.brand-name span {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    color: #b8c5b9;
+}
+
+
+
+/* Navigation */
+
+.sidebar-content {
+    padding-top: 34px;
+}
+
+.nav-heading {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #91a499;
+    margin: 0 0 13px 11px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 7px;
+    color: #d2ddd4;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.nav-symbol {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-link:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+}
+
+.nav-link.active {
+    background: #d7b66d;
+    color: #263b32;
+    font-weight: 700;
+}
+
+.account-heading {
+    margin-top: 37px;
+}
+
+
+/* =====================================
+   SIDEBAR ACCOUNT SECTION
+===================================== */
+
+.sidebar-account {
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    position: relative;
+}
+
+/* Handles the extra nested wrapper in the current HTML */
+.sidebar-account > .sidebar-account {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+/* User information */
+
+.account-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.account-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #d7b66d;
+    color: #263b32;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.account-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.account-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.account-info h4 {
+    font-size: 12px;
+    color: white;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.account-info p {
+    color: #a9b9ad;
+    font-size: 10px;
+    margin: 4px 0 0;
+}
+
+/* Account links */
+
+.account-links {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.account-link,
+.account-logout {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #d2ddd4;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.account-link span,
+.account-logout span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.account-link:hover {
+    background: rgba(255,255,255,0.09);
+    color: white;
+}
+
+/* Logout button */
+
+.account-links form {
+    margin: 0;
+    width: 100%;
+}
+
+.account-logout {
+    background: rgba(179,66,50,0.13);
+    color: #ffaaa0;
+    font-weight: 800;
+}
+
+.account-logout:hover {
+    background: #b34232;
+    color: white;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    padding: 0 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fffdf8;
+    border-bottom: 1px solid #e7e1d5;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #8b9489;
+}
+
+.breadcrumb-divider {
+    color: #c8c1b4;
+}
+
+.breadcrumb strong {
+    color: #263b32;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.today-label {
+    color: #8b9489;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.topbar-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #e8ddc5;
+    color: #263b32;
+    font-weight: 800;
+}
+
+.topbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =====================================
+   PAGE INTRODUCTION
+===================================== */
+
+.page-content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 39px 45px;
+}
+
+.page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 35px;
+    border-bottom: 1px solid #ded8cb;
+}
+
+.eyebrow,
+.section-kicker {
+    display: block;
+    color: #a36a4d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 11px;
+}
+
+.page-intro h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 3vw, 39px);
+    font-weight: 500;
+    letter-spacing: -1.2px;
+    margin: 0;
+    color: #263b32;
+}
+
+.intro-description {
+    max-width: 550px;
+    font-size: 13px;
+    color: #788078;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.intro-decoration {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 18px;
+    border-left: 1px solid #d7b66d;
+}
+
+.decoration-number {
+    font-family: Georgia, serif;
+    color: #b58e4d;
+    font-size: 37px;
+}
+
+.decoration-text {
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1.7;
+    letter-spacing: 1.1px;
+    color: #647268;
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.overview-section,
+.middle-section,
+.recent-section {
+    margin-top: 34px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0;
+    color: #263b32;
+}
+
+.section-title .section-kicker {
+    margin-bottom: 7px;
+}
+
+.section-note {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #93968b;
+}
+
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.stat-card {
+    min-height: 150px;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #e3ddcf;
+    background: #fffdf8;
+}
+
+.total-card {
+    background: #263b32;
+    border-color: #263b32;
+    color: white;
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #7b857b;
+}
+
+.total-card .stat-top {
+    color: #d0dbd0;
+}
+
+.stat-symbol {
+    font-family: Georgia, serif;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.stat-card h3 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 500;
+    margin: 19px 0 15px;
+    color: #263b32;
+}
+
+.total-card h3 {
+    color: #fff;
+}
+
+.stat-bottom {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #92978c;
+    font-size: 10px;
+}
+
+.total-card .stat-bottom {
+    color: #b9c8bc;
+}
+
+.stat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c18a64;
+}
+
+.male-card .stat-dot {
+    background: #7599a2;
+}
+
+.female-card .stat-dot {
+    background: #c77d77;
+}
+
+.classes-card .stat-dot {
+    background: #c4a65f;
+}
+
+
+/* =====================================
+   QUICK ACTIONS
+===================================== */
+
+.middle-section {
+    display: grid;
+    grid-template-columns: 1.4fr 0.85fr;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.actions-panel {
+    background: #fffdf8;
+    border: 1px solid #e3ddcf;
+    border-radius: 5px;
+    padding: 24px;
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 17px 0;
+    border-top: 1px solid #eee9df;
+    text-decoration: none;
+}
+
+.action-item:hover .action-arrow {
+    transform: translate(3px, -3px);
+    color: #a36a4d;
+}
+
+.action-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.add-student-icon {
+    background: #e7eee5;
+    color: #456a50;
+}
+
+.records-icon {
+    background: #f3e9dc;
+    color: #a36a4d;
+}
+
+.class-icon {
+    background: #f0ead5;
+    color: #987d39;
+}
+
+.action-description {
+    min-width: 0;
+}
+
+.action-description h3 {
+    color: #263b32;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+.action-description p {
+    color: #899087;
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.action-arrow {
+    margin-left: auto;
+    color: #899087;
+    font-size: 19px;
+    transition: 0.2s;
+}
+
+
+/* School information panel */
+
+.school-panel {
+    display: flex;
+    flex-direction: column;
+    background: #e9e3d5;
+    padding: 25px;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.school-panel .section-kicker {
+    color: #9a7455;
+}
+
+.school-illustration {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 16px 0;
+    border: 1px solid #bfae8c;
+    border-radius: 50%;
+    color: #526b55;
+    font-family: Georgia, serif;
+    font-size: 40px;
+}
+
+.school-panel h2 {
+    max-width: 260px;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #263b32;
+    margin: 0 0 10px;
+}
+
+.school-panel p {
+    color: #74776a;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 290px;
+    margin: 0;
+}
+
+.school-panel-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 25px;
+    color: #95886f;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   RECENT STUDENTS
+===================================== */
+
+.recent-heading {
+    align-items: flex-end;
+}
+
+.view-all-link {
+    color: #a36a4d;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.view-all-link:hover {
+    color: #263b32;
+}
+
+.empty-state {
+    background: #fffdf8;
+    border: 1px dashed #d6cebd;
+    border-radius: 5px;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 13px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f1ecdf;
+    color: #a36a4d;
+    font-size: 22px;
+}
+
+.empty-state h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin: 0 0 8px;
+    color: #263b32;
+}
+
+.empty-state p {
+    max-width: 390px;
+    margin: 0 auto;
+    color: #899087;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.empty-action {
+    display: inline-block;
+    margin-top: 17px;
+    color: #a36a4d;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.empty-action span {
+    margin-left: 5px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 1px solid #ded8cb;
+    color: #96968a;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+
+.brand-mark {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.notification-badge {
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #b94b40;
+    color: #fff;
+
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 225px;
+    }
+
+    .page-content {
+        padding: 30px 25px;
+    }
+
+    .topbar {
+        padding: 0 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .middle-section {
+        grid-template-columns: 1fr;
+    }
+
+    .school-panel {
+        min-height: 270px;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .brand {
+        padding-bottom: 17px;
+    }
+
+    .sidebar-content {
+        padding-top: 17px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-heading {
+        margin-top: 20px;
+    }
+
+    .sidebar-account {
+        margin-top: 18px;
+    }
+
+    .topbar {
+        height: 60px;
+        padding: 0 18px;
+    }
+
+    .today-label {
+        display: none;
+    }
+
+    .page-content {
+        padding: 25px 17px;
+    }
+
+    .intro-decoration {
+        display: none;
+    }
+
+    .page-intro h1 {
+        font-size: 30px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-height: 125px;
+    }
+
+    .section-title h2 {
+        font-size: 19px;
+    }
+
+    .section-note {
+        display: none;
+    }
+
+    .actions-panel {
+        padding: 17px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+
+    .breadcrumb {
+        font-size: 11px;
+    }
+}

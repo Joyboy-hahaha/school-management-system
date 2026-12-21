@@ -1,0 +1,179 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Student Records | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student_records.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="records-page">
+
+    <div class="records-header">
+        <div>
+            <span class="eyebrow">STUDENT MANAGEMENT</span>
+            <h1>Student Records</h1>
+            <p>View and manage all registered students.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'dashboard' %}" class="home-button">
+                ← Home
+            </a>
+
+            <a href="{% url 'add_student' %}" class="add-student-btn">
+                + Add Student
+            </a>
+        </div>
+    </div>
+
+    <div class="records-summary">
+        <div>
+            <span>Total Students</span>
+            <strong>{{ students|length }}</strong>
+        </div>
+
+        <div>
+            <span>Showing</span>
+            <strong>All Students</strong>
+        </div>
+    </div>
+
+    <section class="students-section">
+
+        <div class="students-heading">
+            <div>
+                <h2>All Students</h2>
+                <p>Complete student database.</p>
+            </div>
+
+            <div class="sorting-control">
+                <label for="sortStudents">Sort by</label>
+
+                <select id="sortStudents" onchange="changeSorting(this.value)">
+                    <option value="name" {% if sort_by == 'name' %}selected{% endif %}>
+                        Student Name
+                    </option>
+
+                    <option value="roll" {% if sort_by == 'roll' %}selected{% endif %}>
+                        Roll Number
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        {% if students %}
+
+            <div class="table-wrapper">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Admission No.</th>
+                            <th>Class</th>
+                            <th>Roll No.</th>
+                            <th>Guardian Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                            <tr>
+                                <td>
+                                    <div class="student-identity">
+
+                                        {% if student.profile_picture %}
+                                            <img
+                                                src="{{ student.profile_picture.url }}"
+                                                alt="{{ student.first_name }}"
+                                                class="student-avatar"
+                                            >
+                                        {% else %}
+                                            <div class="student-avatar-placeholder">
+                                                {{ student.first_name|first|upper }}
+                                            </div>
+                                        {% endif %}
+
+                                        <div>
+                                            <strong>
+                                                {{ student.first_name }} {{ student.last_name }}
+                                            </strong>
+
+                                            <small>{{ student.gender }}</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>{{ student.admission_number }}</td>
+
+                                <td>{{ student.class_assigned }}</td>
+
+                                <td>{{ student.roll_number }}</td>
+
+                                <td>{{ student.guardian_phone }}</td>
+
+                                <td>
+                                    <div class="action-buttons">
+
+                                        <a href="{% url 'student_detail' student.id %}" class="action-view">
+                                            View
+                                        </a>
+
+                                        <a href="{% url 'edit_student' student.id %}" class="action-edit">
+                                            Edit
+                                        </a>
+
+                                        <a href="{% url 'delete_student' student.id %}" class="action-delete">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-records">
+                <div class="empty-icon">◎</div>
+
+                <h3>No Students Found</h3>
+
+                <p>There are currently no students registered.</p>
+
+                <a href="{% url 'add_student' %}" class="add-student-btn">
+                    Register First Student
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+<script>
+function changeSorting(value) {
+    const params = new URLSearchParams(window.location.search);
+    params.set('sort', value);
+    window.location.search = params.toString();
+}
+</script>
+
+{% endblock %}

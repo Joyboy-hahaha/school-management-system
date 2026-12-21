@@ -1,0 +1,256 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Classes | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student_records.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="records-page">
+
+    <div class="records-header">
+        <div>
+            <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+            <h1>Classes</h1>
+            <p>Search classes and students in your school.</p>
+        </div>
+
+        <div class="header-actions">
+            <a href="{% url 'dashboard' %}" class="home-button">← Home</a>
+            <a href="{% url 'student_records' %}" class="add-student-btn">All Students</a>
+        </div>
+    </div>
+
+    <div class="records-summary">
+        <div>
+            <span>Total Matching Classes</span>
+            <strong>{{ classes|length }}</strong>
+        </div>
+
+        <div>
+            <span>Selected Class</span>
+            <strong>
+                {% if selected_class %}
+                    {{ selected_class.name }} {{ selected_class.section }}
+                {% else %}
+                    None
+                {% endif %}
+            </strong>
+        </div>
+    </div>
+
+    <section class="class-section">
+
+        <div class="section-heading">
+            <h2>Find a Class or Student</h2>
+            <span>Search using student name, admission number, guardian name, grade or section.</span>
+        </div>
+
+        <form method="GET" class="class-search-form">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search students, admission number, class..."
+            >
+
+            <button type="submit">Search</button>
+
+            {% if search_query %}
+                <a href="{% url 'classes' %}">Clear</a>
+            {% endif %}
+
+        </form>
+
+        <div class="class-tabs">
+
+            {% for school_class in classes %}
+
+                <a
+                    href="?q={{ search_query|urlencode }}&class={{ school_class.id }}"
+                    class="class-tab {% if selected_class.id == school_class.id %}active{% endif %}"
+                >
+                    <span>{{ school_class.name }}</span>
+
+                    <small>
+                        {% if school_class.section %}
+                            Section {{ school_class.section }}
+                        {% else %}
+                            All Sections
+                        {% endif %}
+                    </small>
+                </a>
+
+            {% empty %}
+                <p>No matching classes found.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="students-section">
+
+        <div class="students-heading">
+
+            <div>
+                <h2>
+                    {% if selected_class %}
+                        {{ selected_class.name }} {{ selected_class.section }}
+                    {% else %}
+                        Student Search Results
+                    {% endif %}
+                </h2>
+
+                <p>
+                    {% if selected_class %}
+                        Academic Year: {{ selected_class.academic_year }}
+                    {% else %}
+                        Select a class or search for a student.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if selected_class %}
+                <div class="sorting-control">
+                    <label for="sortStudents">Sort by</label>
+
+                    <select id="sortStudents" onchange="changeSorting(this.value)">
+                        <option value="name" {% if sort_by == 'name' %}selected{% endif %}>
+                            Student Name
+                        </option>
+
+                        <option value="roll" {% if sort_by == 'roll' %}selected{% endif %}>
+                            Roll Number
+                        </option>
+                    </select>
+                </div>
+            {% endif %}
+
+        </div>
+
+        {% if students %}
+
+            <div class="table-wrapper">
+
+                <table class="students-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Admission No.</th>
+                            <th>Class</th>
+                            <th>Roll No.</th>
+                            <th>Guardian Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="student-identity">
+
+                                        {% if student.profile_picture %}
+                                            <img
+                                                src="{{ student.profile_picture.url }}"
+                                                alt="{{ student.first_name }}"
+                                                class="student-avatar"
+                                            >
+                                        {% else %}
+                                            <div class="student-avatar-placeholder">
+                                                {{ student.first_name|first|upper }}
+                                            </div>
+                                        {% endif %}
+
+                                        <div>
+                                            <strong>
+                                                {{ student.first_name }} {{ student.last_name }}
+                                            </strong>
+                                            <small>{{ student.gender }}</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>{{ student.admission_number }}</td>
+
+                                <td>
+                                    {{ student.class_assigned.name }}
+                                    {{ student.class_assigned.section }}
+                                </td>
+
+                                <td>{{ student.roll_number }}</td>
+
+                                <td>{{ student.guardian_phone }}</td>
+
+                                <td>
+                                    <div class="action-buttons">
+
+                                        <a href="{% url 'student_detail' student.id %}" class="action-view">
+                                            View
+                                        </a>
+
+                                        <a href="{% url 'edit_student' student.id %}" class="action-edit">
+                                            Edit
+                                        </a>
+
+                                        <a href="{% url 'delete_student' student.id %}" class="action-delete">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% elif search_query %}
+
+            <div class="empty-records">
+                <h3>No Matching Students Found</h3>
+                <p>Try another student name, admission number or guardian name.</p>
+            </div>
+
+        {% elif selected_class %}
+
+            <div class="empty-records">
+                <h3>No Students in This Class</h3>
+                <p>There are currently no students assigned to this class.</p>
+
+                <a href="{% url 'add_student' %}" class="add-student-btn">
+                    Register Student
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+<script>
+function changeSorting(value) {
+    const params = new URLSearchParams(window.location.search);
+    params.set('sort', value);
+    window.location.search = params.toString();
+}
+</script>
+
+{% endblock %}

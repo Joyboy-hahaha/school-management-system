@@ -1,0 +1,223 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Student | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/add_student.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="student-page">
+
+    <div class="student-header">
+        <div>
+            <span class="eyebrow">STUDENT MANAGEMENT</span>
+            <h1>Register a Student</h1>
+            <p>Add a new student to your school's records.</p>
+        </div>
+
+        <a href="{% url 'dashboard' %}" class="back-button">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+        <div class="form-error">
+            {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="student-form">
+
+        {% csrf_token %}
+
+        <section class="form-section">
+
+            <div class="form-group">
+                <label for="{{ form.profile_picture.id_for_label }}">
+                    Student Photograph
+                    <span class="optional-label">(Optional)</span>
+                </label>
+
+                {{ form.profile_picture }}
+
+                {% for error in form.profile_picture.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Basic details about the student.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">
+                        First Name *
+                    </label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">
+                        Last Name *
+                    </label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.date_of_birth.id_for_label }}">
+                        Date of Birth *
+                    </label>
+                    {{ form.date_of_birth }}
+                    {% for error in form.date_of_birth.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.gender.id_for_label }}">
+                        Gender *
+                    </label>
+                    {{ form.gender }}
+                    {% for error in form.gender.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="{{ form.address.id_for_label }}">
+                        Address *
+                    </label>
+                    {{ form.address }}
+                    {% for error in form.address.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>Academic Information</h2>
+                    <p>Assign the student to a class and roll number.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.class_assigned.id_for_label }}">
+                        Class *
+                    </label>
+                    {{ form.class_assigned }}
+
+                    {% for error in form.class_assigned.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                    {% if not form.class_assigned.field.queryset.exists %}
+                        <small class="field-help">
+                            No classes available. Create a class first.
+                        </small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.roll_number.id_for_label }}">
+                        Roll Number *
+                    </label>
+                    {{ form.roll_number }}
+
+                    {% for error in form.roll_number.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h2>Guardian Information</h2>
+                    <p>Contact information of the student's guardian.</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="{{ form.guardian_name.id_for_label }}">
+                        Guardian Name *
+                    </label>
+                    {{ form.guardian_name }}
+
+                    {% for error in form.guardian_name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.guardian_phone.id_for_label }}">
+                        Guardian Phone *
+                    </label>
+                    {{ form.guardian_phone }}
+
+                    {% for error in form.guardian_phone.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+
+        <div class="form-actions">
+            <a href="{% url 'dashboard' %}" class="cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="submit-button">
+                Register Student →
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

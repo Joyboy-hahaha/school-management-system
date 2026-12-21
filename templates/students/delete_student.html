@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Delete Student | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/delete_student.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="delete-page">
+
+    <div class="delete-card">
+
+        <div class="warning-icon">!</div>
+
+        <p class="page-label">STUDENT MANAGEMENT</p>
+
+        <h1>Delete Student?</h1>
+
+        <p class="warning-message">
+            Are you sure you want to permanently delete this student?
+        </p>
+
+        <div class="student-summary">
+
+            {% if student.profile_picture %}
+                <img src="{{ student.profile_picture.url }}" alt="Student Photo">
+            {% else %}
+                <div class="student-placeholder">
+                    {{ student.first_name|first|upper }}
+                </div>
+            {% endif %}
+
+            <div>
+                <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+                <p>Admission No: {{ student.admission_number }}</p>
+                <p>Class: {{ student.class_assigned }}</p>
+                <p>Roll No: {{ student.roll_number }}</p>
+            </div>
+
+        </div>
+
+        <div class="delete-warning">
+            This action cannot be undone. The student's record and profile
+            photograph will be permanently deleted.
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <a href="{% url 'student_detail' student.id %}" class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="delete-btn">
+                    Yes, Delete Student
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

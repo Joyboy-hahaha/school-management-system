@@ -1,0 +1,417 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | School Office{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                {% if school and school.logo %}
+                <img src="{{ school.logo.url }}" alt="School Logo">
+                {% else %}
+                <span class="default-school-icon">S</span>
+                {% endif %}
+            </div>
+
+            <div class="brand-name">
+                <h2>
+                    {% if school and school.school_name %}
+                    {{ school.school_name }}
+                    {% else %}
+                    School Office
+                    {% endif %}
+                </h2>
+                <span>SCHOOL MANAGEMENT</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-content">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <nav class="navigation">
+
+                <a href="{% url 'dashboard' %}" class="nav-link active">
+                    <span class="nav-symbol">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="{% url 'add_student' %}" class="nav-link">
+                    <span class="nav-symbol">＋</span>
+                    <span>Add Student</span>
+                </a>
+
+                <a href="{% url 'student_records' %}" class="nav-link">
+                    <span class="nav-symbol">▤</span>
+                    <span>Student Records</span>
+                </a>
+
+                <a href="{% url 'classes' %}" class="nav-link">
+                    <span class="nav-symbol">▥</span>
+                    <span>Classes</span>
+                </a>
+            </nav>
+
+            <p class="nav-heading account-heading">PREFERENCES</p>
+
+            <nav class="navigation">
+
+                <a href="{% url 'school_settings' %}" class="nav-link">
+                    <span class="nav-symbol">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+                <a href="{% url 'contact_admin' %}" class="nav-link">
+
+                    <span class="nav-symbol">✉</span>
+
+                    <span>Contact Admin</span>
+
+                    {% if unread_replies > 0 %}
+                    <span class="notification-badge">
+                        {{ unread_replies }}
+                    </span>
+                    {% endif %}
+
+                </a>
+
+            </nav>
+
+        </div>
+
+        <!-- USER ACCOUNT MENU -->
+        <div class="sidebar-account">
+
+            <div class="account-user">
+
+                <div class="account-avatar">
+                    {% if request.user.profile.profile_picture %}
+                    <img src="{{ request.user.profile.profile_picture.url }}" alt="Profile picture">
+                    {% else %}
+                    {{ request.user.first_name|first|upper }}
+                    {% endif %}
+                </div>
+
+                <div class="account-info">
+                    <h4>{{ request.user.first_name }} {{ request.user.last_name }}</h4>
+                    <p>Administrator</p>
+                </div>
+
+            </div>
+
+            <div class="account-links">
+
+                <a href="{% url 'my_profile' %}" class="account-link">
+                    <span>♙</span>
+                    My Profile
+                </a>
+
+                <a href="{% url 'account_settings' %}" class="account-link">
+                    <span>⚙</span>
+                    Account Settings
+                </a>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="account-logout">
+                        <span>↪</span>
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <div class="topbar-user">
+
+                <span class="today-label">ADMINISTRATION PANEL</span>
+
+                <div class="topbar-avatar">
+                    {% if request.user.profile.profile_picture %}
+                    <img src="{{ request.user.profile.profile_picture.url }}" alt="Profile picture">
+                    {% else %}
+                    {{ username|first|upper }}
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="page-intro">
+
+                <div>
+                    <p class="eyebrow">YOUR SCHOOL AT A GLANCE</p>
+
+                    <h1>Good day, {{ username }}.</h1>
+
+                    <p class="intro-description">
+                        Here's what's happening with your school today.
+                        Manage your records and keep everything organized.
+                    </p>
+                </div>
+
+                <div class="intro-decoration">
+                    <span class="decoration-number">01</span>
+                    <span class="decoration-text">
+                        SCHOOL<br>ADMINISTRATION
+                    </span>
+                </div>
+
+            </section>
+
+
+            <!-- STUDENT STATISTICS -->
+            <section class="overview-section">
+
+                <div class="section-title">
+                    <div>
+                        <span class="section-kicker">THE NUMBERS</span>
+                        <h2>Student overview</h2>
+                    </div>
+
+                    <span class="section-note">CURRENT RECORDS</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <!-- TOTAL STUDENTS -->
+                    <div class="stat-card total-card">
+
+                        <div class="stat-top">
+                            <span>Total students</span>
+                            <span class="stat-symbol">01</span>
+                        </div>
+
+                        <h3>{{ total_students }}</h3>
+
+                        <div class="stat-bottom">
+                            <span class="stat-dot"></span>
+                            All registered students
+                        </div>
+
+                    </div>
+
+
+                    <!-- MALE STUDENTS -->
+                    <div class="stat-card male-card">
+
+                        <div class="stat-top">
+                            <span>Male students</span>
+                            <span class="stat-symbol">02</span>
+                        </div>
+
+                        <h3>{{ boys }}</h3>
+
+                        <div class="stat-bottom">
+                            <span class="stat-dot"></span>
+                            Student records
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEMALE STUDENTS -->
+                    <div class="stat-card female-card">
+
+                        <div class="stat-top">
+                            <span>Female students</span>
+                            <span class="stat-symbol">03</span>
+                        </div>
+
+                        <h3>{{ girls }}</h3>
+
+                        <div class="stat-bottom">
+                            <span class="stat-dot"></span>
+                            Student records
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL CLASSES -->
+                    <div class="stat-card classes-card">
+
+                        <div class="stat-top">
+                            <span>Total classes</span>
+                            <span class="stat-symbol">04</span>
+                        </div>
+
+                        <h3>{{ total_classes }}</h3>
+
+                        <div class="stat-bottom">
+                            <span class="stat-dot"></span>
+                            Available classes
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- QUICK ACTIONS AND SCHOOL INFO -->
+            <section class="middle-section">
+
+                <div class="actions-panel">
+
+                    <div class="section-title">
+                        <div>
+                            <span class="section-kicker">GET THINGS DONE</span>
+                            <h2>Quick actions</h2>
+                        </div>
+                    </div>
+
+
+                    <a href="{% url 'add_student' %}" class="action-item">
+
+                        <div class="action-icon add-student-icon">＋</div>
+
+                        <div class="action-description">
+                            <h3>Register a student</h3>
+                            <p>Add a new student to your school records.</p>
+                        </div>
+
+                        <span class="action-arrow">↗</span>
+
+                    </a>
+
+
+                    <a href="{% url 'student_records' %}" class="action-item">
+
+                        <div class="action-icon records-icon">▤</div>
+
+                        <div class="action-description">
+                            <h3>Browse student records</h3>
+                            <p>Find and manage existing student information.</p>
+                        </div>
+
+                        <span class="action-arrow">↗</span>
+
+                    </a>
+
+
+                    <a href="#" class="action-item">
+
+                        <div class="action-icon class-icon">▥</div>
+
+                        <div class="action-description">
+                            <h3>Manage classes</h3>
+                            <p>Organize students by their class levels.</p>
+                        </div>
+
+                        <span class="action-arrow">↗</span>
+
+                    </a>
+
+                </div>
+
+
+                <div class="school-panel">
+
+                    <span class="section-kicker">YOUR WORKSPACE</span>
+
+                    <div class="school-illustration">
+                        <span>⌂</span>
+                    </div>
+
+                    <h2>A place for every record.</h2>
+
+                    <p>
+                        Keep student information, class details and
+                        school records organized in one place.
+                    </p>
+
+                    <div class="school-panel-footer">
+                        <span>STUDENT MANAGEMENT</span>
+                        <span>EST. 2026</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT STUDENTS - ORIGINAL EMPTY STATE -->
+            <section class="recent-section">
+
+                <div class="section-title recent-heading">
+
+                    <div>
+                        <span class="section-kicker">LATEST ENTRIES</span>
+                        <h2>Recently added students</h2>
+                    </div>
+
+                    <a href="{% url 'student_records' %}" class="view-all-link">
+                        View all records ↗
+                    </a>
+
+                </div>
+
+
+                <div class="empty-state">
+
+                    <div class="empty-state-icon">▤</div>
+
+                    <h3>No student records displayed here</h3>
+
+                    <p>
+                        Visit student records to view and manage
+                        your registered students.
+                    </p>
+
+                    <a href="{% url 'student_records' %}" class="empty-action">
+                        Browse student records <span>→</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <span>School Office · Student Management System</span>
+                <span>ADMINISTRATION</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
