@@ -1,0 +1,145 @@
+
+.delete-page {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.delete-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px;
+    background: #fffefa;
+    border: 1px solid #e9e5dc;
+    border-radius: 12px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.warning-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff0ed;
+    color: #b33c35;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.page-label {
+    color: #a46b4b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.delete-card h1 {
+    color: #293a31;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.warning-message {
+    color: #777d76;
+    font-size: 14px;
+}
+
+.student-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    background: #f7f6f0;
+    padding: 18px;
+    border-radius: 9px;
+    margin: 25px 0;
+}
+
+.student-summary img,
+.student-placeholder {
+    width: 75px;
+    height: 75px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.student-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7eee7;
+    color: #345744;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.student-summary h3 {
+    margin: 0 0 8px;
+    color: #293a31;
+    font-size: 16px;
+}
+
+.student-summary p {
+    margin: 4px 0;
+    color: #777d76;
+    font-size: 12px;
+}
+
+.delete-warning {
+    padding: 12px;
+    background: #fff3ef;
+    border-radius: 7px;
+    color: #a0443d;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cancel-btn,
+.delete-btn {
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    border: 1px solid #d8ded7;
+    color: #345744;
+    background: white;
+}
+
+.delete-btn {
+    border: none;
+    background: #a9433b;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #87342e;
+}
+
+@media (max-width: 480px) {
+    .delete-card {
+        padding: 24px 18px;
+    }
+
+    .delete-actions {
+        flex-direction: column-reverse;
+    }
+}
