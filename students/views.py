@@ -169,7 +169,25 @@ def delete_student_view(request, student_id):
 def classes_view(request):
     search_query = request.GET.get('q', '').strip()
 
-    classes = SchoolClass.objects.all()
+    classes = list(SchoolClass.objects.all())
+
+    class_order = {
+        'Nursery': 0,
+        'LKG': 1,
+        'UKG': 2,
+    }
+
+    classes.sort(
+        key=lambda school_class: (
+            class_order.get(
+                school_class.name,
+                int(school_class.name) + 2
+                if school_class.name.isdigit()
+                else 99
+            ),
+            school_class.section
+        )
+    )
 
     if search_query:
         classes = classes.filter(
