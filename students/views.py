@@ -190,11 +190,12 @@ def classes_view(request):
     )
 
     if search_query:
-        classes = classes.filter(
-            Q(name__icontains=search_query) |
-            Q(section__icontains=search_query) |
-            Q(academic_year__icontains=search_query)
-        )
+        classes = [
+            school_class for school_class in classes
+            if search_query.lower() in school_class.name.lower()
+            or search_query.lower() in school_class.section.lower()
+            or search_query.lower() in school_class.academic_year.lower()
+        ]
 
     selected_class_id = request.GET.get('class')
     selected_class = None
