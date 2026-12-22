@@ -17,7 +17,13 @@
         <div>
             <span class="school-eyebrow">SYSTEM CONFIGURATION</span>
             <h1>School Information</h1>
-            <p>Manage your school's identity and official information.</p>
+            <p>
+                {% if can_edit %}
+                    Manage your school's identity and official information.
+                {% else %}
+                    View your school's official information.
+                {% endif %}
+            </p>
         </div>
 
         <a href="{% url 'dashboard' %}" class="school-back-btn">
@@ -25,17 +31,18 @@
         </a>
     </div>
 
-    <!-- Success Messages -->
+    <!-- Messages -->
     {% for message in messages %}
         <div class="school-message">
             {{ message }}
         </div>
     {% endfor %}
 
-    <!-- School Settings Form -->
+    <!-- School Settings -->
+    {% if can_edit %}
     <form method="POST" enctype="multipart/form-data">
-
         {% csrf_token %}
+    {% endif %}
 
         {% if form.non_field_errors %}
             <div class="school-error-message">
@@ -58,10 +65,7 @@
                     <div class="school-logo-preview" id="logoPreview">
 
                         {% if school.logo %}
-                            <img
-                                src="{{ school.logo.url }}"
-                                alt="School Logo"
-                            >
+                            <img src="{{ school.logo.url }}" alt="School Logo">
                         {% else %}
                             <span id="logoPlaceholder">S</span>
                         {% endif %}
@@ -71,22 +75,26 @@
                     <h3>{{ school.school_name }}</h3>
                     <p>School Logo</p>
 
-                    <label
-                        for="{{ form.logo.id_for_label }}"
-                        class="school-upload-btn"
-                    >
-                        Upload Logo
-                    </label>
+                    {% if can_edit %}
 
-                    <div class="school-file-input">
-                        {{ form.logo }}
-                    </div>
+                        <label
+                            for="{{ form.logo.id_for_label }}"
+                            class="school-upload-btn"
+                        >
+                            Upload Logo
+                        </label>
 
-                    {{ form.logo.errors }}
+                        <div class="school-file-input">
+                            {{ form.logo }}
+                        </div>
 
-                    <small>
-                        Recommended: Square image, PNG or JPG.
-                    </small>
+                        {{ form.logo.errors }}
+
+                        <small>
+                            Recommended: Square image, PNG or JPG.
+                        </small>
+
+                    {% endif %}
 
                 </div>
 
@@ -106,7 +114,13 @@
                 <div class="school-card-heading">
                     <div>
                         <h2>General Information</h2>
-                        <p>Enter your school's official details.</p>
+                        <p>
+                            {% if can_edit %}
+                                Update your school's official details.
+                            {% else %}
+                                Official school details.
+                            {% endif %}
+                        </p>
                     </div>
 
                     <span class="school-status">
@@ -119,71 +133,77 @@
                     <!-- School Name -->
                     <div class="school-field full-width">
 
-                        <label for="{{ form.school_name.id_for_label }}">
-                            School Name <span>*</span>
-                        </label>
+                        <label>School Name</label>
 
-                        {{ form.school_name }}
-
-                        {{ form.school_name.errors }}
+                        {% if can_edit %}
+                            {{ form.school_name }}
+                            {{ form.school_name.errors }}
+                        {% else %}
+                            <p>{{ school.school_name|default:"Not provided" }}</p>
+                        {% endif %}
 
                     </div>
 
                     <!-- School Address -->
                     <div class="school-field full-width">
 
-                        <label for="{{ form.address.id_for_label }}">
-                            School Address <span>*</span>
-                        </label>
+                        <label>School Address</label>
 
-                        {{ form.address }}
-
-                        {{ form.address.errors }}
+                        {% if can_edit %}
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        {% else %}
+                            <p>{{ school.address|default:"Not provided" }}</p>
+                        {% endif %}
 
                     </div>
 
                     <!-- Contact Number -->
                     <div class="school-field">
 
-                        <label for="{{ form.phone_number.id_for_label }}">
-                            Contact Number <span>*</span>
-                        </label>
+                        <label>Contact Number</label>
 
-                        {{ form.phone_number }}
-
-                        {{ form.phone_number.errors }}
+                        {% if can_edit %}
+                            {{ form.phone_number }}
+                            {{ form.phone_number.errors }}
+                        {% else %}
+                            <p>{{ school.phone_number|default:"Not provided" }}</p>
+                        {% endif %}
 
                     </div>
 
                     <!-- Official Email -->
                     <div class="school-field">
 
-                        <label for="{{ form.email.id_for_label }}">
-                            Official Email <span>*</span>
-                        </label>
+                        <label>Official Email</label>
 
-                        {{ form.email }}
-
-                        {{ form.email.errors }}
+                        {% if can_edit %}
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        {% else %}
+                            <p>{{ school.email|default:"Not provided" }}</p>
+                        {% endif %}
 
                     </div>
 
                     <!-- Academic Year -->
                     <div class="school-field">
 
-                        <label for="{{ form.academic_year.id_for_label }}">
-                            Academic Year <span>*</span>
-                        </label>
+                        <label>Academic Year</label>
 
-                        {{ form.academic_year }}
-
-                        {{ form.academic_year.errors }}
+                        {% if can_edit %}
+                            {{ form.academic_year }}
+                            {{ form.academic_year.errors }}
+                        {% else %}
+                            <p>{{ school.academic_year|default:"Not provided" }}</p>
+                        {% endif %}
 
                     </div>
 
                 </div>
 
                 <!-- Form Footer -->
+                {% if can_edit %}
                 <div class="school-form-footer">
 
                     <p>
@@ -196,12 +216,21 @@
                     </button>
 
                 </div>
+                {% else %}
+                <div class="school-form-footer">
+                    <p>
+                        You have read-only access to school information.
+                    </p>
+                </div>
+                {% endif %}
 
             </div>
 
         </div>
 
+    {% if can_edit %}
     </form>
+    {% endif %}
 
     <!-- Page Footer -->
     <div class="school-settings-footer">
@@ -216,6 +245,7 @@
 
 {% block extra_js %}
 
+{% if can_edit %}
 <script>
 
     const logoInput = document.getElementById(
@@ -262,5 +292,6 @@
     }
 
 </script>
+{% endif %}
 
 {% endblock %}

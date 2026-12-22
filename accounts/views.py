@@ -130,8 +130,7 @@ def account_settings_view(request):
 def school_settings_view(request):
     default_name = (
         f"{request.user.first_name}'s School"
-        if request.user.first_name
-        else "My School"
+        if request.user.first_name else "My School"
     )
 
     school, _ = School.objects.get_or_create(
@@ -140,23 +139,24 @@ def school_settings_view(request):
     )
 
     if request.method == 'POST':
+        if not request.user.is_superuser:
+            messages.error(request, 'You do not have permission to change school settings.')
+            return redirect('school_settings')
+
         form = SchoolUpdateForm(request.POST, request.FILES, instance=school)
 
         if form.is_valid():
             form.save()
-            messages.success(
-                request,
-                'School information updated successfully.'
-            )
+            messages.success(request, 'School information updated successfully.')
             return redirect('school_settings')
     else:
         form = SchoolUpdateForm(instance=school)
 
-    return render(
-        request,
-        'accounts/school_settings.html',
-        {'form': form, 'school': school}
-    )
+    return render(request, 'accounts/school_settings.html', {
+        'form': form,
+        'school': school,
+        'can_edit': request.user.is_superuser,
+    })
 
 
 @login_required
