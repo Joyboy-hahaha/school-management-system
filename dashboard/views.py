@@ -27,9 +27,14 @@ def dashboard_view(request):
         gender='Female'
     ).count()
 
-    total_classes = SchoolClass.objects.filter(
-        academic_year='2083'
-    ).count()
+    year = school.academic_year if school else None
+
+    if year:
+        total_classes = SchoolClass.objects.filter(
+            academic_year=year
+        ).count()
+    else:
+        total_classes = SchoolClass.objects.count()
 
     context = {
         'username': request.user.first_name or request.user.username,

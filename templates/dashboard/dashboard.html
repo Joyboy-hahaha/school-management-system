@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -62,6 +63,7 @@
                     <span class="nav-symbol">▥</span>
                     <span>Classes</span>
                 </a>
+
             </nav>
 
             <p class="nav-heading account-heading">PREFERENCES</p>
@@ -296,6 +298,7 @@
                     </div>
 
 
+                    <!-- REGISTER STUDENT -->
                     <a href="{% url 'add_student' %}" class="action-item">
 
                         <div class="action-icon add-student-icon">＋</div>
@@ -310,6 +313,7 @@
                     </a>
 
 
+                    <!-- STUDENT RECORDS -->
                     <a href="{% url 'student_records' %}" class="action-item">
 
                         <div class="action-icon records-icon">▤</div>
@@ -323,23 +327,10 @@
 
                     </a>
 
-
-                    <a href="#" class="action-item">
-
-                        <div class="action-icon class-icon">▥</div>
-
-                        <div class="action-description">
-                            <h3>Manage classes</h3>
-                            <p>Organize students by their class levels.</p>
-                        </div>
-
-                        <span class="action-arrow">↗</span>
-
-                    </a>
-
                 </div>
 
 
+                <!-- SCHOOL INFORMATION PANEL -->
                 <div class="school-panel">
 
                     <span class="section-kicker">YOUR WORKSPACE</span>
@@ -359,43 +350,6 @@
                         <span>STUDENT MANAGEMENT</span>
                         <span>EST. 2026</span>
                     </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- RECENT STUDENTS - ORIGINAL EMPTY STATE -->
-            <section class="recent-section">
-
-                <div class="section-title recent-heading">
-
-                    <div>
-                        <span class="section-kicker">LATEST ENTRIES</span>
-                        <h2>Recently added students</h2>
-                    </div>
-
-                    <a href="{% url 'student_records' %}" class="view-all-link">
-                        View all records ↗
-                    </a>
-
-                </div>
-
-
-                <div class="empty-state">
-
-                    <div class="empty-state-icon">▤</div>
-
-                    <h3>No student records displayed here</h3>
-
-                    <p>
-                        Visit student records to view and manage
-                        your registered students.
-                    </p>
-
-                    <a href="{% url 'student_records' %}" class="empty-action">
-                        Browse student records <span>→</span>
-                    </a>
 
                 </div>
 

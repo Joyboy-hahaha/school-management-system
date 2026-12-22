@@ -420,8 +420,8 @@ body {
 ===================================== */
 
 .overview-section,
-.middle-section,
-.recent-section {
+.middle-section
+{
     margin-top: 34px;
 }
 

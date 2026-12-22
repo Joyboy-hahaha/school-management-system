@@ -18,6 +18,9 @@ from django.db.models import Q
 @login_required
 def add_student_view(request):
 
+    school = getattr(request.user, 'school', None)
+    year = school.academic_year if school else None
+
     if request.method == 'POST':
         form = StudentForm(request.POST, request.FILES)
 

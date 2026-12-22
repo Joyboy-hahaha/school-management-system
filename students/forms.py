@@ -58,8 +58,8 @@ class StudentForm(forms.ModelForm):
         }
 
     
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, *args, academic_year=None, **kwargs):
+        super().__init__(*args, **kwargs)   
 
         grade_order = [
             "Nursery", "LKG", "UKG",
@@ -67,11 +67,10 @@ class StudentForm(forms.ModelForm):
             "6", "7", "8", "9", "10"
         ]
 
-        classes = list(
-            SchoolClass.objects.filter(
-                academic_year="2083"
-            )
-        )
+        classes = SchoolClass.objects.all()
+        if academic_year:
+            classes = classes.filter(academic_year=academic_year)
+        classes = list(classes)
 
         classes.sort(
             key=lambda obj: (
@@ -86,7 +85,7 @@ class StudentForm(forms.ModelForm):
         ] + [
             (obj.pk, str(obj))
             for obj in classes
-        ]
+    ]
 
 
     def clean_date_of_birth(self):
