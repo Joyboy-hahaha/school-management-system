@@ -14,10 +14,12 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     middle_name = models.CharField(max_length=150, blank=True)
     phone_number = models.CharField(
-        max_length=10,
-        unique=True,
-        validators=[phone_validator]
-    )
+    max_length=10,
+    unique=True,
+    blank=True,
+    null=True,
+    validators=[phone_validator]
+)
     profile_picture = models.ImageField(
         upload_to='profile_pictures/',
         blank=True,
