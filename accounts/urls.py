@@ -12,10 +12,7 @@ urlpatterns = [
 
     path('school-settings/', views.school_settings_view, name='school_settings'
     ),
-    path(
-    'contact-admin/',
-    views.contact_admin_view,
-    name='contact_admin'
-),
+
+    path('contact-admin/', views.contact_admin_view, name='contact_admin'),
 
 ]

